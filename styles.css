@@ -260,9 +260,6 @@ body {
     background: linear-gradient(90deg, #2196f3, #1565c0);
 }
 
-.metric-card.temperature::before {
-    background: linear-gradient(90deg, #ff9800, #ef6c00);
-}
 
 .metric-card.location::before {
     background: linear-gradient(90deg, #4caf50, #388e3c);
@@ -303,10 +300,7 @@ body {
     color: #2196f3;
 }
 
-.temperature .metric-icon {
-    background: rgba(255, 152, 0, 0.1);
-    color: #ff9800;
-}
+/* temperature styles removed: devices don't provide temperature */
 
 .location .metric-icon {
     background: rgba(76, 175, 80, 0.1);
@@ -735,3 +729,197 @@ body {
         border: 1px solid #ccc;
     }
 }
+
+/* Devices Row (top cards showing each device) */
+.devices-row {
+    max-width: 1400px;
+    margin: 0 auto 1.5rem auto;
+    padding: 0 var(--spacing-xl);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+}
+
+/* Wrapper card that contains the devices row and a header (Estado General) */
+.devices-monitor-card {
+    background: linear-gradient(180deg, rgba(17,24,39,0.85), rgba(15,23,42,0.6));
+    border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: var(--spacing-2xl);
+    box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+}
+
+.monitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: 6px 6px 14px 6px;
+    margin-bottom: 6px;
+}
+
+.monitor-text h2 {
+    font-size: 1.5rem;
+    margin: 0 0 6px 0;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.monitor-text .monitor-sub {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.monitor-badges {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.devices-monitor-card .devices-row { 
+    padding-top: 6px;
+}
+
+
+.device-card {
+    background: var(--bg-card);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 22px 20px 20px 20px; /* padding uniforme, sin espacio para barra */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: visible;
+}
+
+.device-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    background: var(--bg-card-hover);
+}
+
+.device-card.active {
+    box-shadow: 0 18px 48px rgba(2,6,23,0.72);
+}
+
+.device-card.active::after {
+    /* borde interior blanco marcado para el seleccionado */
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    bottom: 8px;
+    border-radius: 10px;
+    border: 3px solid rgba(255,255,255,0.95);
+    pointer-events: none;
+}
+
+.device-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.device-title {
+    font-weight: 800;
+    color: var(--text-primary);
+    font-size: 1.15rem;
+}
+
+.device-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.device-card::before {
+    /* barra de acento oculta (se eliminó a petición del diseño) */
+    content: '';
+    display: none;
+}
+
+.device-card.theme-green::before { background: linear-gradient(180deg,#10b981,#059669); }
+.device-card.theme-cyan::before { background: linear-gradient(180deg,#06b6d4,#0891b2); }
+.device-card.theme-yellow::before { background: linear-gradient(180deg,#f59e0b,#b45309); }
+
+/* Theme-specific backgrounds and visible outer border */
+.device-card.theme-green { border-color: rgba(16,185,129,0.12); }
+.device-card.theme-cyan { border-color: rgba(6,182,212,0.12); }
+.device-card.theme-yellow { border-color: rgba(245,158,11,0.12); }
+
+.device-card.theme-green.active { box-shadow: 0 10px 36px rgba(16,185,129,0.08); }
+.device-card.theme-cyan.active { box-shadow: 0 10px 36px rgba(6,182,212,0.06); }
+.device-card.theme-yellow.active { box-shadow: 0 10px 36px rgba(245,158,11,0.06); }
+
+/* State-based styling: all cards share the same base color but change border/accent on state */
+.device-card { border-color: rgba(255,255,255,0.03); }
+.device-card.status-normal { border-color: rgba(16,185,129,0.22); }
+.device-card.status-warning { border-color: rgba(245,158,11,0.28); }
+.device-card.status-critical { border-color: rgba(239,68,68,0.28); }
+.device-card.status-disconnected { border-color: rgba(107,114,128,0.14); opacity: 0.9; }
+
+.device-icon {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.25);
+    border: 2px solid rgba(255,255,255,0.03);
+}
+
+.device-icon i { font-size: 12px; }
+
+.device-card .warning-badge { right: 18px; top: 18px; }
+
+/* connected / disconnected circular status background */
+.device-icon.connected { background: linear-gradient(180deg, #0f5132, #0b8d5f); border-color: rgba(16,185,129,0.18); }
+.device-icon.disconnected { background: linear-gradient(180deg, #3b1111, #6b1b1b); border-color: rgba(239,68,68,0.18); }
+
+.device-title { font-size: 1.05rem; color: var(--text-primary); font-weight: 700; }
+.device-subtitle { color: var(--text-secondary); font-weight: 500; }
+/* avoid duplicate overrides: keep device-title sizing from above */
+.device-subtitle { color: var(--text-secondary); font-weight: 500; }
+
+.device-metrics { display:flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.8rem; }
+.device-metrics .metric { display:flex; align-items:center; gap:0.6rem; color:var(--text-secondary); }
+.device-metrics .metric i { font-size: 18px; color: rgba(255,255,255,0.08); }
+.device-metrics .metric .metric-val { font-weight:800; color:var(--text-primary); font-size:1.25rem; }
+
+.device-metrics .metric .metric-val.bpm { color: #ff6b6b; font-size:1.35rem; }
+.device-metrics .metric .metric-val.spo2 { color: #7dd3fc; font-size:1.15rem; }
+
+.device-metrics .metric.spo2-metric { justify-self: end; text-align: right; }
+
+.device-status-pill { margin-top: 12px; padding: 12px 18px; border-radius: 999px; font-weight:800; font-size:0.95rem; display:block; width: calc(100% - 40px); margin-left: auto; margin-right: auto; text-align:center; }
+
+.device-status-pill.connected { background: linear-gradient(90deg, rgba(16,185,129,0.06), rgba(16,185,129,0.03)); color: #10b981; border: 1px solid rgba(16,185,129,0.06); }
+.device-status-pill.disconnected { background: linear-gradient(90deg, rgba(239,68,68,0.04), rgba(239,68,68,0.02)); color: #ef4444; border: 1px solid rgba(239,68,68,0.04); }
+
+/* small corner warning icon */
+.device-card .warning-badge { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,0.25); padding:6px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--warning-color); border:1px solid rgba(250,204,21,0.12); }
+
+/* last update small text */
+.device-last { font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px; }
+
+/* responsive tweaks */
+@media (max-width: 900px) {
+    .devices-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .device-metrics { gap: 1rem; }
+}
+
+.device-metrics { /* compact layout helpers (no overrides) */ display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-sm); }
+.device-metrics .metric { display: flex; align-items: center; gap: 0.6rem; color: var(--text-secondary); }

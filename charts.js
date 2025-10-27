@@ -9,7 +9,6 @@ class HealthCharts {
         this.chartColors = {
             heartRate: '#e91e63',
             spo2: '#2196f3',
-            temperature: '#ff9800',
             gridLines: '#374151',
             text: '#ffffff'
         };
@@ -29,12 +28,10 @@ class HealthCharts {
     createCharts() {
         this.createHeartRateChart();
         this.createSpo2Chart();
-        this.createTemperatureChart();
-        
+
         // Guardar referencias globales para acceso desde dashboard.js
         window.heartRateChart = this.charts.heartRate;
         window.spo2Chart = this.charts.spo2;
-        window.temperatureChart = this.charts.temperature;
     }
 
     getChartOptions(title, color, unit = '') {
@@ -268,111 +265,7 @@ class HealthCharts {
         });
     }
 
-    /**
-     * CREACIÓN DEL GRÁFICO DE TEMPERATURA CORPORAL
-     * ============================================
-     * Configura un gráfico de línea temporal para visualizar la temperatura corporal
-     * con zonas de alerta médica y rangos de salud estándar.
-     * 
-     * CARACTERÍSTICAS DEL GRÁFICO:
-     * - Tipo: Línea temporal con relleno degradado
-     * - Rango Y: 34°C - 40°C (cubre hipotermia a hipertermia)
-     * - Color: Naranja (#ff9800) para identificación visual
-     * - Animación: Suave y responsiva
-     * - Zonas de alerta: Normal, Fiebre, Crítico
-     * 
-     * ZONAS DE ALERTA MÉDICA:
-     * - Verde (36.1-37.2°C): Temperatura normal
-     * - Amarillo (37.2-38.5°C): Fiebre moderada
-     * - Rojo (>38.5°C): Estado crítico
-     */
-    createTemperatureChart() {
-        const ctx = document.getElementById('temperatureChart');
-        if (!ctx) return;
-
-        this.charts.temperature = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: [],
-                datasets: [{
-                    label: 'Temperatura Corporal',
-                    data: [],
-                    fill: true,
-                    borderColor: this.chartColors.temperature,
-                    backgroundColor: this.addAlpha(this.chartColors.temperature, 0.1),
-                    pointBackgroundColor: this.chartColors.temperature,
-                    pointBorderColor: this.chartColors.temperature,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                ...this.getChartOptions('Temperatura', this.chartColors.temperature, '°C'),
-                scales: {
-                    ...this.getChartOptions('Temperatura', this.chartColors.temperature, '°C').scales,
-                    y: {
-                        ...this.getChartOptions('Temperatura', this.chartColors.temperature, '°C').scales.y,
-                        min: 34,  // Rango mínimo para detectar hipotermia
-                        max: 40,  // Rango máximo para detectar hipertermia
-                        ticks: {
-                            ...this.getChartOptions('Temperatura', this.chartColors.temperature, '°C').scales.y.ticks,
-                            callback: function(value) {
-                                return value + '°C';
-                            }
-                        }
-                    }
-                },
-                plugins: {
-                    ...this.getChartOptions('Temperatura', this.chartColors.temperature, '°C').plugins,
-                    annotation: {
-                        annotations: {
-                            // ZONA NORMAL: Temperatura corporal saludable
-                            normalZone: {
-                                type: 'box',
-                                yMin: 36.1,
-                                yMax: 37.2,
-                                backgroundColor: this.addAlpha('#4caf50', 0.1),
-                                borderColor: '#4caf50',
-                                borderWidth: 1,
-                                label: {
-                                    content: 'Normal (36.1-37.2°C)',
-                                    enabled: true,
-                                    color: '#4caf50'
-                                }
-                            },
-                            // ZONA DE FIEBRE: Temperatura elevada que requiere atención
-                            feverZone: {
-                                type: 'box',
-                                yMin: 37.2,
-                                yMax: 38.5,
-                                backgroundColor: this.addAlpha('#ff9800', 0.1),
-                                borderColor: '#ff9800',
-                                borderWidth: 1,
-                                label: {
-                                    content: 'Fiebre (37.2-38.5°C)',
-                                    enabled: true,
-                                    color: '#ff9800'
-                                }
-                            },
-                            // ZONA CRÍTICA: Temperatura peligrosa que requiere intervención inmediata
-                            criticalZone: {
-                                type: 'box',
-                                yMin: 38.5,
-                                yMax: 40,
-                                backgroundColor: this.addAlpha('#f44336', 0.1),
-                                borderColor: '#f44336',
-                                borderWidth: 1,
-                                label: {
-                                    content: 'Crítico (>38.5°C)',
-                                    enabled: true,
-                                    color: '#f44336'
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    }
+    // Temperature chart removed: devices do not collect temperature
 
     // Función auxiliar para agregar transparencia a los colores
     addAlpha(color, alpha) {

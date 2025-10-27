@@ -52,19 +52,7 @@
           </div>
         </div>
 
-        <div class="metric-card temperature">
-          <div class="metric-icon">
-            <i class="fas fa-thermometer-half"></i>
-          </div>
-          <div class="metric-content">
-            <div class="metric-label">Temperatura</div>
-            <div class="metric-value" id="temperature">--</div>
-            <div class="metric-unit">°C</div>
-          </div>
-          <div class="metric-status" id="temperatureStatus">
-            <i class="fas fa-check-circle"></i>
-          </div>
-        </div>
+        <!-- Temperatura removida en tiempo real (no disponible) -->
 
         <div class="metric-card location">
           <div class="metric-icon">
@@ -182,12 +170,7 @@
           this.updateMetricStatus('spo2Status', this.getSpo2Status(data.spo2));
         }
 
-        // Actualizar temperatura
-        const tempEl = document.getElementById('temperature');
-        if (tempEl) {
-          tempEl.textContent = data.skinTemp || '--';
-          this.updateMetricStatus('temperatureStatus', this.getTemperatureStatus(data.skinTemp));
-        }
+        // Temperature removed: device doesn't provide temperature
 
         // Actualizar ubicación
         const latEl = document.getElementById('latitude');
@@ -243,11 +226,7 @@
         return 'good';
       }
 
-      getTemperatureStatus(temperature) {
-        if (!temperature) return 'warning';
-        if (temperature < 36 || temperature > 37.5) return 'danger';
-        return 'good';
-      }
+      // getTemperatureStatus removed (temperature not available)
 
       checkAlerts(data) {
         const alertsContainer = document.getElementById('alertsContainer');
@@ -269,13 +248,7 @@
           });
         }
 
-        // Verificar alertas de temperatura
-        if (data.skinTemp && (data.skinTemp < 36 || data.skinTemp > 37.5)) {
-          alerts.push({
-            type: 'warning',
-            message: `Temperatura corporal anormal: ${data.skinTemp}°C`
-          });
-        }
+        // Temperature alerts removed (device does not report temperature)
 
         this.displayAlerts(alerts, alertsContainer);
       }

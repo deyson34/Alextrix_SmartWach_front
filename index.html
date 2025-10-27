@@ -52,6 +52,23 @@
 
     <!-- Main Dashboard -->
     <main class="main-dashboard">
+        <!-- Devices Monitor Card: encabezado + tres dispositivos (uno real + dos simulados) -->
+        <section class="devices-monitor-card">
+            <div class="monitor-header">
+                <div class="monitor-text">
+                    <h2>Estado General</h2>
+                    <p class="monitor-sub">Monitoreo de todos los dispositivos</p>
+                </div>
+                <!-- espacio para badges/estadísticas rápidas si se desea -->
+                <div class="monitor-badges" aria-hidden="true"></div>
+            </div>
+
+            <!-- Devices Row (se rellena desde dashboard.js) -->
+            <section class="devices-row" id="devicesRow">
+                <!-- Se llenará dinámicamente desde dashboard.js -->
+            </section>
+        </section>
+
         <!-- Metrics Cards -->
         <section class="metrics-section">
             <div class="metric-card heart-rate" id="heartRateCard">
@@ -78,26 +95,7 @@
                 </div>
             </div>
 
-            <!-- 
-                TARJETA DE TEMPERATURA CORPORAL
-                =================================
-                Esta tarjeta muestra la temperatura corporal en tiempo real con:
-                - Icono de termómetro para identificación visual
-                - Valor numérico de temperatura en grados Celsius
-                - Estado de salud basado en rangos médicos estándar
-                - Colores dinámicos según el nivel de alerta
-            -->
-            <div class="metric-card temperature" id="temperatureCard">
-                <div class="metric-icon">
-                    <i class="fas fa-thermometer-half"></i>
-                </div>
-                <div class="metric-content">
-                    <h3>Temperatura Corporal</h3>
-                    <div class="metric-value" id="temperatureValue">--</div>
-                    <div class="metric-unit">°C</div>
-                    <div class="metric-status" id="temperatureStatus">Normal</div>
-                </div>
-            </div>
+            <!-- Temperatura removida (no disponible en este dispositivo) -->
 
             <div class="metric-card location" id="locationCard">
                 <div class="metric-icon">
@@ -133,10 +131,7 @@
                 - Zonas de alerta visual (normal, fiebre, crítico)
                 - Actualización en tiempo real desde sensores IoT
             -->
-            <div class="chart-container">
-                <h3><i class="fas fa-chart-line"></i> Temperatura</h3>
-                <canvas id="temperatureChart"></canvas>
-            </div>
+            <!-- Temperatura removida: no hay gráfico ni datos -->
         </section>
 
         <!-- Map and Historical Data -->
@@ -154,7 +149,6 @@
                                 <th>Usuario</th>
                                 <th>BPM</th>
                                 <th>SpO₂</th>
-                                <th>Temp</th>
                                 <th>Lat</th>
                                 <th>Lon</th>
                                 <th>Fecha</th>
@@ -162,7 +156,7 @@
                         </thead>
                         <tbody id="historicalData">
                             <tr>
-                                <td colspan="7" class="loading">Cargando datos...</td>
+                                <td colspan="6" class="loading">Cargando datos...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -178,7 +172,7 @@
 
     <!-- Scripts -->
     <script src="config.js"></script>
-    <script src="dashboard.js"></script>
     <script src="charts.js"></script>
+    <script src="dashboard.js"></script>
 </body>
 </html>
